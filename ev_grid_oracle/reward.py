@@ -178,11 +178,11 @@ def compute_reward(
 
             # ~6 km per 1% SOC (tunable coarse proxy)
             required_soc = dist_km / 6.0
-            if float(ev.battery_pct_0_100) + 1e-6 < float(required_soc):
+            if float(ev_req.battery_pct_0_100) + 1e-6 < float(required_soc):
                 r["anti_hack"] -= w.teleportation
                 add_flag(
                     "teleportation",
-                    f"Insufficient SOC for distance: battery={ev.battery_pct_0_100:.1f}% needs~{required_soc:.1f}% for ~{dist_km:.1f}km",
+                    f"Insufficient SOC for distance: battery={ev_req.battery_pct_0_100:.1f}% needs~{required_soc:.1f}% for ~{dist_km:.1f}km",
                 )
                 shaping_ok = False
 
@@ -221,7 +221,7 @@ def compute_reward(
             r["anti_hack"] -= w.time_window_violation
             add_flag(
                 "time_window_violation",
-                f"defer_minutes={action.defer_minutes} exceeds max_wait_minutes={ev.max_wait_minutes}",
+                f"defer_minutes={action.defer_minutes} exceeds max_wait_minutes={ev_req2.max_wait_minutes}",
             )
             shaping_ok = False
 
